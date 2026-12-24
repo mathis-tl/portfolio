@@ -13,4 +13,4 @@
 | Site construit (`dist/`) | 516 Ko, 10 pages, aucun fichier JS séparé | idem |
 | `pnpm run ci && pnpm check && pnpm build` | 10,6 s | moins de 60 s |
 
-Mesurer (sans l'ajouter au projet) : `npx lighthouse https://portfolio-mathistelle.netlify.app/ --only-categories=performance,accessibility --view`, dans un dossier vide.
+Mesurer (sans l'ajouter au projet) : `npx lighthouse@13.9.1 https://portfolio-mathistelle.netlify.app/ --only-categories=performance,accessibility --view`, dans un dossier vide. Trois passages, garder la médiane ; en local, même commande sur l'adresse affichée par `pnpm preview`.

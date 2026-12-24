@@ -28,4 +28,4 @@ Public : recruteurs tech et leads data qui lisent le site en 30 secondes.
 
 ## Workflow
 Une brique = une branche brique/NN-nom = une PR vers main. Commits conventionnels (feat:, fix:, refactor:, chore:, docs:, content:).
-Avant de déclarer une tâche finie : pnpm lint && pnpm check && pnpm build, puis vérification visuelle à 375 px et 1280 px en clair et en sombre.
+Avant de déclarer une tâche finie : pnpm run ci && pnpm check && pnpm build, puis vérification visuelle à 375 px et 1280 px en clair et en sombre.
