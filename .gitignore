@@ -24,3 +24,10 @@ pnpm-debug.log*
 .idea/
 
 .netlify/
+
+# Claude Code : réglages locaux et worktrees
+.claude/settings.local.json
+.claude/worktrees/
+
+# Headroom : fichiers temporaires
+.claude/.headroom_wrap_*
