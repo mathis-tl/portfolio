@@ -1,0 +1,5 @@
+{
+  "permissions": {
+    "deny": ["Edit(/.claude/check.sh)", "Edit(/.claude/settings*.json)"]
+  }
+}
