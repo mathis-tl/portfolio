@@ -28,3 +28,6 @@ pnpm-debug.log*
 # Claude Code : réglages locaux et worktrees
 .claude/settings.local.json
 .claude/worktrees/
+
+# Headroom : fichiers temporaires
+.claude/.headroom_wrap_*
