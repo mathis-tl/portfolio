@@ -62,7 +62,7 @@ pnpm check      # astro check (TypeScript)
 content/          textes (configuration.toml) et fiches projets (Markdown)
 public/           fichiers statiques (icônes)
 src/
-  assets/         images (photo, photo en pixel art)
+  assets/         images (photo, photo en pixel art, captures des projets)
   components/     composants Astro (accueil, en-tête, pictos pixel)
   layouts/        gabarits de page
   lib/            pictos pixel et utilitaires

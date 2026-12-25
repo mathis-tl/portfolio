@@ -29,6 +29,9 @@ const { data: config } = await getConfigurationCollection();
             liveUrl={project.liveDemoUrl}
             tags={project.tags ?? []}
             icon={project.icon}
+            image={project.image}
+            imageAlt={project.imageAlt}
+            imageCredit={project.imageCredit}
           />
         </li>
       ))
