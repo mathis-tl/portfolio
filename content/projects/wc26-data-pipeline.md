@@ -6,8 +6,10 @@ description: "Pipeline ELT sur la Coupe du Monde 2026, ingestion quotidienne pen
 tags: ["Python", "dbt", "DuckDB", "Astro", "GitHub Actions"]
 githubUrl: https://github.com/mathis-tl/wc26-data-pipeline
 liveDemoUrl: https://dashboard-alpha-one-24.vercel.app
+image: ../../src/assets/projects/wc26-data-pipeline.webp
+imageAlt: "Dashboard de la Coupe du Monde 2026 : état du flux de données et titre « Le Mondial, recalculé chaque matin »"
 featured: true
-order: 2
+order: 4
 ---
 
 ## Le problème
