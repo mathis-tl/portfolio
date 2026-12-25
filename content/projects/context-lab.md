@@ -6,7 +6,7 @@ description: "Agent RAG et banc d'essai qui mesure quelles parties de son contex
 tags: ["Python", "LangGraph", "RAG", "Langfuse", "GitHub Actions", "Astro"]
 githubUrl: https://github.com/mathis-tl/context-lab
 liveDemoUrl: https://contextlab-sooty.vercel.app
-image: ../../src/assets/projects/context-lab.png
+image: ../../src/assets/projects/context-lab.webp
 imageAlt: "Site ContextLab : titre, résumé du projet et schéma en quatre étapes, du règlement au banc d'essai"
 featured: true
 order: 2

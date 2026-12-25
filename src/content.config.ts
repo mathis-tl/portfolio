@@ -301,6 +301,7 @@ const project = defineCollection({
          */
         image: image().optional(),
         imageAlt: z.string().optional(),
+        imageCredit: z.string().optional(),
 
         /**
          * The tags associated with the project, used for categorization and filtering.

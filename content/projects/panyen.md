@@ -6,7 +6,7 @@ description: "En cours. Différentiel d'évolution des prix Martinique / métrop
 tags: ["Python", "dbt", "Insee"]
 githubUrl: https://github.com/mathis-tl/panyen
 liveDemoUrl: https://panyen.vercel.app
-image: ../../src/assets/projects/panyen.png
+image: ../../src/assets/projects/panyen.webp
 imageAlt: "Site panyen : écart de prix des courses alimentaires entre la Martinique et l'Hexagone"
 featured: true
 order: 5
