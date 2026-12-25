@@ -268,84 +268,94 @@ const configuration = defineCollection({
  */
 const project = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./content/projects" }),
-  schema: z
-    .object({
-      /**
-       * The title of the project.
-       */
-      title: z.string(),
+  schema: ({ image }) =>
+    z
+      .object({
+        /**
+         * The title of the project.
+         */
+        title: z.string(),
 
-      /**
-       * The slug for the project, used in the URL.
-       */
-      slug: z.string().optional(),
+        /**
+         * The slug for the project, used in the URL.
+         */
+        slug: z.string().optional(),
 
-      /**
-       * The short description of the project, used in Open Graph metadata and as a fallback for SEO.
-       */
-      description: z.string(),
+        /**
+         * The short description of the project, used in Open Graph metadata and as a fallback for SEO.
+         */
+        description: z.string(),
 
-      /**
-       * The long description of the project, used in Open Graph metadata and as a fallback for SEO.
-       */
-      longDescription: z.string().optional(),
+        /**
+         * The long description of the project, used in Open Graph metadata and as a fallback for SEO.
+         */
+        longDescription: z.string().optional(),
 
-      /**
-       * The URL of the card image for social media sharing.
-       */
-      cardImage: z.url().optional(),
+        /**
+         * The URL of the card image for social media sharing.
+         */
+        cardImage: z.url().optional(),
 
-      /**
-       * The tags associated with the project, used for categorization and filtering.
-       */
-      tags: z.array(z.string()).optional(),
+        /**
+         * Capture du projet (image locale dans src/assets) et son texte alternatif.
+         */
+        image: image().optional(),
+        imageAlt: z.string().optional(),
 
-      /**
-       * The github repository URL for the project.
-       */
-      githubUrl: z.url().optional(),
+        /**
+         * The tags associated with the project, used for categorization and filtering.
+         */
+        tags: z.array(z.string()).optional(),
 
-      /**
-       * The live demo URL for the project, if applicable.
-       */
-      liveDemoUrl: z.url().optional(),
+        /**
+         * The github repository URL for the project.
+         */
+        githubUrl: z.url().optional(),
 
-      /**
-       * Optional date. Projects are ordered by `order`, not by this field.
-       */
-      timestamp: z
-        .date()
-        .transform((val) => new Date(val))
-        .optional(),
+        /**
+         * The live demo URL for the project, if applicable.
+         */
+        liveDemoUrl: z.url().optional(),
 
-      /**
-       * Display order on the projects page and the homepage, ascending.
-       */
-      order: z.number(),
+        /**
+         * Optional date. Projects are ordered by `order`, not by this field.
+         */
+        timestamp: z
+          .date()
+          .transform((val) => new Date(val))
+          .optional(),
 
-      /**
-       * Pixel icon displayed next to the project title.
-       */
-      icon: z.enum(pixelIconNames).optional(),
+        /**
+         * Display order on the projects page and the homepage, ascending.
+         */
+        order: z.number(),
 
-      /**
-       * Whether the project is featured on the homepage.
-       */
-      featured: z.boolean().default(false),
-    })
-    .transform((data) => {
-      const slug =
-        data.slug ??
-        data.title
-          .toLowerCase()
-          .replace(/\s+/g, "-")
-          .replace(/[^\w-]/g, "");
-      const newData = {
-        ...data,
-        slug,
-      };
-      return newData;
-    }),
+        /**
+         * Pixel icon displayed next to the project title.
+         */
+        icon: z.enum(pixelIconNames).optional(),
+
+        /**
+         * Whether the project is featured on the homepage.
+         */
+        featured: z.boolean().default(false),
+      })
+      .refine((data) => !data.image || data.imageAlt, {
+        message: "imageAlt est obligatoire avec image",
+      })
+      .transform((data) => {
+        const slug =
+          data.slug ??
+          data.title
+            .toLowerCase()
+            .replace(/\s+/g, "-")
+            .replace(/[^\w-]/g, "");
+        const newData = {
+          ...data,
+          slug,
+        };
+        return newData;
+      }),
 });
 
 export const collections = { project, configuration };

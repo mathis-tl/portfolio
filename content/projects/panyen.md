@@ -5,8 +5,11 @@ icon: chart
 description: "En cours. Différentiel d'évolution des prix Martinique / métropole, données Insee. La publication est bloquée si un test qualité échoue."
 tags: ["Python", "dbt", "Insee"]
 githubUrl: https://github.com/mathis-tl/panyen
+liveDemoUrl: https://panyen.vercel.app
+image: ../../src/assets/projects/panyen.png
+imageAlt: "Site panyen : écart de prix des courses alimentaires entre la Martinique et l'Hexagone"
 featured: true
-order: 3
+order: 5
 ---
 
 panyen veut dire panier, en créole martiniquais.
@@ -30,6 +33,6 @@ Python, dbt, données Insee.
 
 ## Le code
 
-Dépôt GitHub : lien en haut de page.
+Dépôt GitHub et site en ligne : liens en haut de page.
 
-Source : README github.com/mathis-tl/panyen.
+Source : README github.com/mathis-tl/panyen et github.com/mathis-tl/mathis-tl.
