@@ -58,7 +58,7 @@ groups = [
   { label = "Langages", icon = "code", items = ["Python", "SQL", "TypeScript", "JavaScript", "C", "R"] },
   { label = "Données", icon = "database", items = ["ETL/ELT", "dbt", "PostgreSQL", "BigQuery", "DuckDB", "Prefect", "pandas", "Qualité des données", "Supabase", "Parquet", "Airtable"] },
   { label = "IA", icon = "chip", items = ["LLM", "RAG", "Agents IA", "LangGraph", "Embeddings", "Base vectorielle (sqlite-vec)", "Évaluation LLM", "API OpenAI", "API Gemini", "Langfuse", "LLM avec garde-fous déterministes"] },
-  { label = "Cloud et déploiement", icon = "server", items = ["Docker", "Git", "CI/CD", "GitHub Actions", "GCP", "Terraform", "Vercel", "Netlify"] },
+  { label = "Cloud et déploiement", icon = "server", items = ["Docker", "Docker Compose", "Git", "CI/CD", "GitHub Actions", "GCP", "Terraform", "Vercel", "Netlify"] },
   { label = "Backend, réseaux et sécurité", icon = "key", items = ["API REST", "FastAPI", "Flask", "Redis", "Node.js", "MQTT", "ITS-G5", "PKI (CRL, OCSP)"] },
   { label = "Qualité et fiabilité", icon = "check", items = ["Tests unitaires et non-régression", "Pytest", "Monitoring", "Validation des données", "Scoring explicable", "Revue humaine des cas douteux", "Benchmarks"] },
   { label = "Front et outils", icon = "screen", items = ["React", "Astro", "Tailwind CSS", "HTML/CSS", "Retool", "Google Sheets"] },

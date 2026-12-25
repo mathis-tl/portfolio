@@ -16,6 +16,7 @@ export type Props = {
 	icon?: PixelIconName;
 	image?: ImageMetadata;
 	imageAlt?: string;
+	imageCredit?: string;
 };
 
 const {
@@ -28,6 +29,7 @@ const {
 	icon,
 	image,
 	imageAlt,
+	imageCredit,
 } = Astro.props;
 ---
 
@@ -83,6 +85,7 @@ const {
           width={640}
           class="zag-bg w-full border-2 border-zag-dark dark:border-zag-light"
         />
+        {imageCredit && <p class="zag-bg zag-text-muted text-xs">{imageCredit}</p>}
       </div>
     )
   }
@@ -98,21 +101,19 @@ const {
       left: 100%;
       width: min(24rem, calc((100vw - 42rem) / 2));
       padding-left: 1.5rem;
-      visibility: hidden;
       opacity: 0;
+      pointer-events: none;
     }
 
     .px-sparkle:hover .apercu,
     .px-sparkle:focus-within .apercu {
-      visibility: visible;
       opacity: 1;
+      pointer-events: auto;
     }
 
     @media (prefers-reduced-motion: no-preference) {
       .apercu {
-        transition:
-          opacity 0.15s ease-in-out,
-          visibility 0.15s;
+        transition: opacity 0.15s ease-in-out;
       }
     }
   }

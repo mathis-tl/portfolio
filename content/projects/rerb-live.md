@@ -6,8 +6,9 @@ description: "Carte 3D en ligne qui place les trains du RER B sur leur tracé à
 tags: ["Python", "deck.gl", "Vercel", "Upstash Redis", "API PRIM"]
 githubUrl: https://github.com/mathis-tl/rerb-live
 liveDemoUrl: https://rerb-live.vercel.app
-image: ../../src/assets/projects/rerb-live.png
+image: ../../src/assets/projects/rerb-live.webp
 imageAlt: "Carte 3D du RER B : une rame sur la voie au milieu des bâtiments, avec le panneau d'accueil"
+imageCredit: "© les contributeurs d'OpenStreetMap, BD TOPO de l'IGN"
 featured: true
 order: 3
 ---

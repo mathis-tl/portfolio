@@ -5,7 +5,7 @@ icon: star
 description: "Site statique en Astro et Tailwind CSS : polices auto-hébergées, aucun script tiers, utilisable au clavier (WCAG 2.2 AA visé)."
 tags: ["Astro", "Tailwind CSS", "TypeScript", "Biome", "Netlify"]
 githubUrl: https://github.com/mathis-tl/portfolio
-image: ../../src/assets/projects/portfolio.png
+image: ../../src/assets/projects/portfolio.webp
 imageAlt: "Page d'accueil du portfolio : barre de navigation, portrait et positionnement Data et AI"
 featured: false
 order: 9
