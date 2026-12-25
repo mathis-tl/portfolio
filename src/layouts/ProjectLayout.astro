@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import Anchor from "../components/common/Anchor.astro";
+import BrandIcon from "../components/common/BrandIcon.astro";
 import Section from "../components/common/Section.astro";
 import Prose from "../components/Prose.astro";
 import type { ProjectFrontmatter } from "../lib/types";
@@ -72,11 +74,16 @@ const { data: config } = await getConfigurationCollection();
             : null
         }
       </div>
-      <div class="flex gap-2">
+      <div class="flex items-center gap-4">
         {
           frontmatter.githubUrl ? (
-            <Anchor url={frontmatter.githubUrl} class="text-base" external>
-              GitHub
+            <Anchor
+              url={frontmatter.githubUrl}
+              external
+              hideArrow
+              aria-label={`Dépôt GitHub de ${frontmatter.title}`}
+            >
+              <BrandIcon name="github" />
             </Anchor>
           ) : null
         }
@@ -88,6 +95,17 @@ const { data: config } = await getConfigurationCollection();
           ) : null
         }
       </div>
+      {
+        frontmatter.image && frontmatter.imageAlt && (
+          <Image
+            src={frontmatter.image}
+            alt={frontmatter.imageAlt}
+            width={960}
+            loading="eager"
+            class="w-full border-2 border-zag-dark dark:border-zag-light"
+          />
+        )
+      }
     </div>
     <Prose>
       <slot />

@@ -1,6 +1,9 @@
 ---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import type { PixelIconName } from "../lib/pixel-icons";
 import Anchor from "./common/Anchor.astro";
+import BrandIcon from "./common/BrandIcon.astro";
 import PixelIcon from "./PixelIcon.astro";
 
 export type Props = {
@@ -11,10 +14,21 @@ export type Props = {
 	liveUrl?: string;
 	tags: string[];
 	icon?: PixelIconName;
+	image?: ImageMetadata;
+	imageAlt?: string;
 };
 
-const { title, description, url, githubUrl, liveUrl, tags, icon } =
-	Astro.props;
+const {
+	title,
+	description,
+	url,
+	githubUrl,
+	liveUrl,
+	tags,
+	icon,
+	image,
+	imageAlt,
+} = Astro.props;
 ---
 
 <div class="px-sparkle relative flex flex-col gap-3 mb-8 hover-zag-dotted-grid">
@@ -26,11 +40,16 @@ const { title, description, url, githubUrl, liveUrl, tags, icon } =
         {title}
       </Anchor>
     </div>
-    <div class="flex gap-2">
+    <div class="flex items-center gap-4">
       {
         githubUrl ? (
-          <Anchor url={githubUrl} class="text-base" external>
-            GitHub
+          <Anchor
+            url={githubUrl}
+            external
+            hideArrow
+            aria-label={`Dépôt GitHub de ${title}`}
+          >
+            <BrandIcon name="github" size={24} />
           </Anchor>
         ) : null
       }
@@ -55,4 +74,46 @@ const { title, description, url, githubUrl, liveUrl, tags, icon } =
       ))
     }
   </div>
+  {
+    image && imageAlt && (
+      <div class="apercu">
+        <Image
+          src={image}
+          alt={imageAlt}
+          width={640}
+          class="zag-bg w-full border-2 border-zag-dark dark:border-zag-light"
+        />
+      </div>
+    )
+  }
 </div>
+
+<style>
+  /* Grand écran avec souris : l'aperçu apparaît dans la marge, sans rien recouvrir.
+     Ailleurs (tactile, fenêtre étroite) il reste visible dans la fiche. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 72rem) {
+    .apercu {
+      position: absolute;
+      top: 0;
+      left: 100%;
+      width: min(24rem, calc((100vw - 42rem) / 2));
+      padding-left: 1.5rem;
+      visibility: hidden;
+      opacity: 0;
+    }
+
+    .px-sparkle:hover .apercu,
+    .px-sparkle:focus-within .apercu {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .apercu {
+        transition:
+          opacity 0.15s ease-in-out,
+          visibility 0.15s;
+      }
+    }
+  }
+</style>

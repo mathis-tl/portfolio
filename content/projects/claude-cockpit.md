@@ -6,7 +6,7 @@ description: "Guide local-first des workflows Claude Code, application de bureau
 tags: ["TypeScript", "React", "Vite", "Tauri"]
 githubUrl: https://github.com/mathis-tl/claude-cockpit
 featured: false
-order: 6
+order: 8
 ---
 
 Guide local des workflows Claude Code. L'application est statique (Vite, React, TypeScript), sans backend et sans analytique. Le README de profil la décrit aussi comme une application de bureau macOS via Tauri.
