@@ -1,7 +1,10 @@
 ---
-const { class: className } = Astro.props;
+const { class: className, wide, id } = Astro.props;
 ---
 
-<section class:list={["p-4 max-w-2xl mx-auto", className]}>
+<section
+  id={id}
+  class:list={["p-4 mx-auto", wide ? "max-w-7xl" : "max-w-2xl", className]}
+>
   <slot />
 </section>

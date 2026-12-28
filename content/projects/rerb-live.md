@@ -9,6 +9,8 @@ liveDemoUrl: https://rerb-live.vercel.app
 image: ../../src/assets/projects/rerb-live.webp
 imageAlt: "Carte 3D du RER B : une rame sur la voie au milieu des bâtiments, avec le panneau d'accueil"
 imageCredit: "© les contributeurs d'OpenStreetMap, BD TOPO de l'IGN"
+highlight: "temps réel"
+video: /media/rerb-live.mp4
 featured: true
 order: 3
 ---

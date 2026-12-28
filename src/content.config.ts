@@ -127,6 +127,11 @@ const configuration = defineCollection({
       subtitle: z.string(),
 
       /**
+       * Ce que je cherche, en une phrase.
+       */
+      pitch: z.string(),
+
+      /**
        * The text displayed in the call-to-action button in the hero section.
        */
       ctaText: z.string(),
@@ -304,6 +309,21 @@ const project = defineCollection({
         imageCredit: z.string().optional(),
 
         /**
+         * Logo de l'entreprise, montré entier à la place de la capture.
+         */
+        logo: image().optional(),
+
+        /**
+         * Vidéo muette dans public/media/, affichée sur l'accueil à la place de la capture.
+         */
+        video: z.string().startsWith("/media/").optional(),
+
+        /**
+         * Mots de la description surlignés sur l'accueil.
+         */
+        highlight: z.string().optional(),
+
+        /**
          * The tags associated with the project, used for categorization and filtering.
          */
         tags: z.array(z.string()).optional(),
@@ -344,6 +364,13 @@ const project = defineCollection({
       .refine((data) => !data.image || data.imageAlt, {
         message: "imageAlt est obligatoire avec image",
       })
+      .refine((data) => !data.video || data.image, {
+        message: "video demande une image (affichée avant la lecture)",
+      })
+      .refine(
+        (data) => !data.highlight || data.description.includes(data.highlight),
+        { message: "highlight doit reprendre des mots de la description" },
+      )
       .transform((data) => {
         const slug =
           data.slug ??

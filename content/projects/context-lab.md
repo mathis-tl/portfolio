@@ -8,6 +8,8 @@ githubUrl: https://github.com/mathis-tl/context-lab
 liveDemoUrl: https://contextlab-sooty.vercel.app
 image: ../../src/assets/projects/context-lab.webp
 imageAlt: "Site ContextLab : titre, résumé du projet et schéma en quatre étapes, du règlement au banc d'essai"
+highlight: "24,1 %"
+video: /media/context-lab.mp4
 featured: true
 order: 2
 ---
