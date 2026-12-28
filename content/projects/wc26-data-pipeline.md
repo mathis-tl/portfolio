@@ -8,6 +8,8 @@ githubUrl: https://github.com/mathis-tl/wc26-data-pipeline
 liveDemoUrl: https://dashboard-alpha-one-24.vercel.app
 image: ../../src/assets/projects/wc26-data-pipeline.webp
 imageAlt: "Dashboard de la Coupe du Monde 2026 : état du flux de données et titre « Le Mondial, recalculé chaque matin »"
+highlight: "Pipeline ELT"
+video: /media/wc26-data-pipeline.mp4
 featured: true
 order: 4
 ---

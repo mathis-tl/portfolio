@@ -1,20 +1,26 @@
 ---
 import { type PixelIconName, pixelIcons } from "../lib/pixel-icons";
 
-type Props = { name: PixelIconName; scale?: number; class?: string };
+type Props = {
+	name: PixelIconName;
+	scale?: number;
+	class?: string;
+	/** Se dessine ligne de pixels par ligne de pixels à l'arrivée. */
+	draw?: boolean;
+};
 
-const { name, scale = 2, class: className } = Astro.props;
+const { name, scale = 2, class: className, draw } = Astro.props;
 const rows: readonly string[] = pixelIcons[name];
 const width = rows[0].length;
 const height = rows.length;
 
-const path = rows
-  .flatMap((row, y) =>
-    [...row.matchAll(/#+/g)].map(
-      (run) => `M${run.index} ${y}h${run[0].length}v1h-${run[0].length}z`,
-    ),
-  )
-  .join("");
+const lines = rows.map((row, y) =>
+	[...row.matchAll(/#+/g)]
+		.map(
+			(run) => `M${run.index} ${y}h${run[0].length}v1h-${run[0].length}z`,
+		)
+		.join(""),
+);
 ---
 
 <svg
@@ -27,5 +33,11 @@ const path = rows
   aria-hidden="true"
   focusable="false"
 >
-  <path d={path}></path>
+  {
+    draw ? (
+      lines.map((d, y) => <path class="trait" style={`--k:${y}`} d={d} />)
+    ) : (
+      <path d={lines.join("")} />
+    )
+  }
 </svg>
