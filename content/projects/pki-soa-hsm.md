@@ -6,7 +6,9 @@ description: "PKI avec Root CA, CA intermédiaire, CRL et OCSP, et un HSM simul�
 tags: ["Python", "Flask", "Docker"]
 githubUrl: https://github.com/mathis-tl/pki-soa-hsm
 highlight: "HSM simulé"
-small: true
+image: ../../src/assets/projects/pki.webp
+imageAlt: "Terminal : un certificat valide est révoqué, puis OCSP et la CRL le donnent révoqué"
+video: /media/pki.mp4
 featured: true
 order: 6
 ---

@@ -309,6 +309,11 @@ const project = defineCollection({
         imageCredit: z.string().optional(),
 
         /**
+         * Logo de l'entreprise, montré entier à la place de la capture.
+         */
+        logo: image().optional(),
+
+        /**
          * Vidéo muette dans public/media/, affichée sur l'accueil à la place de la capture.
          */
         video: z.string().startsWith("/media/").optional(),
