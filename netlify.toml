@@ -17,3 +17,9 @@
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Fiche retirée : l'ancienne adresse renvoie à la liste des projets.
+[[redirects]]
+  from = "/projects/claude-cockpit"
+  to = "/projects"
+  status = 301

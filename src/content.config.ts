@@ -324,11 +324,6 @@ const project = defineCollection({
         highlight: z.string().optional(),
 
         /**
-         * Carte réduite sur l'accueil.
-         */
-        small: z.boolean().default(false),
-
-        /**
          * The tags associated with the project, used for categorization and filtering.
          */
         tags: z.array(z.string()).optional(),
