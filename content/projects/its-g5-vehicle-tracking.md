@@ -6,7 +6,10 @@ description: "Suivi temps réel de véhicules V2V sur une carte interactive."
 tags: ["Python", "MQTT", "Flask"]
 githubUrl: https://github.com/mathis-tl/its-g5-vehicle-tracking
 highlight: "temps réel"
-small: true
+image: ../../src/assets/projects/its-g5.webp
+imageAlt: "Carte d'un quartier de Turin avec les trajectoires colorées de plusieurs véhicules"
+imageCredit: "© les contributeurs d'OpenStreetMap"
+video: /media/its-g5.mp4
 featured: true
 order: 7
 ---

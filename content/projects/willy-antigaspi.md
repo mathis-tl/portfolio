@@ -6,6 +6,7 @@ description: "Stage 2026 : fiabilisation des flux de données, système de reche
 tags: ["Python", "SQL", "Prefect", "Supabase", "Retool", "Airtable", "Google Sheets", "OpenAI"]
 githubUrl: https://github.com/mathis-tl/willy-antigaspi-data-internship
 highlight: "flux de données"
+logo: ../../src/assets/projects/willy-logo.webp
 featured: true
 order: 1
 ---

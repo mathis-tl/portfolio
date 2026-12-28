@@ -8,7 +8,7 @@ import PixelIcon from "../PixelIcon.astro";
 type Props = { project: ProjectFrontmatter; premier?: boolean };
 
 const { project, premier } = Astro.props;
-const { title, description, highlight, image, imageAlt, video, small } =
+const { title, description, highlight, image, imageAlt, logo, video, small } =
 	project;
 const debut = highlight ? description.indexOf(highlight) : -1;
 const before = debut < 0 ? description : description.slice(0, debut);
@@ -38,6 +38,13 @@ const after =
           loading={premier ? "eager" : "lazy"}
           fetchpriority={premier ? "high" : undefined}
           class="h-full w-full object-cover object-top"
+        />
+      ) : logo ? (
+        <Image
+          src={logo}
+          alt={`Logo ${title}`}
+          width={225}
+          class="max-h-full w-auto max-w-48 border-2 border-zag-dark dark:border-zag-light"
         />
       ) : (
         <PixelIcon name={project.icon ?? "code"} scale={small ? 5 : 8} draw />
@@ -70,7 +77,7 @@ const after =
   <div class="flex flex-col gap-3">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <h3 class="flex items-center gap-3 text-xl">
-        {project.icon && image && <PixelIcon name={project.icon} class="shrink-0" />}
+        {project.icon && (image || logo) && <PixelIcon name={project.icon} class="shrink-0" />}
         <Anchor url={project.url}>{title}</Anchor>
       </h3>
       <div class="flex items-center gap-4">
