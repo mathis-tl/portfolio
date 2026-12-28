@@ -21,9 +21,10 @@ description = "Cette page n'existe pas."
 
 [_.hero]
 title = "Mathis Telle"
-subtitle = "Ingénieur informatique - Data | AI<br />Université Paris-Saclay (ISTY)"
+subtitle = "Ingénieur informatique - <span class='surligne'>Data | AI</span><br />Université Paris-Saclay (ISTY)"
+pitch = "Je cherche mon <span class='surligne'>premier poste</span> en data et IA appliquée, en Île-de-France."
 ctaText = "Voir les projets"
-ctaUrl = "/projects"
+ctaUrl = "#projets"
 
 [_.personal]
 name = "Mathis Telle"

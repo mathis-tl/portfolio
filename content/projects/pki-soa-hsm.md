@@ -5,7 +5,9 @@ icon: key
 description: "PKI avec Root CA, CA intermédiaire, CRL et OCSP, et un HSM simulé."
 tags: ["Python", "Flask", "Docker"]
 githubUrl: https://github.com/mathis-tl/pki-soa-hsm
-featured: false
+highlight: "HSM simulé"
+small: true
+featured: true
 order: 6
 ---
 

@@ -8,9 +8,9 @@ import Anchor from "../common/Anchor.astro";
 const { data: config } = await getConfigurationCollection();
 ---
 
-<div class="px-dots flex flex-col items-center sm:flex-row gap-8 p-6 sm:p-8">
+<div data-reveal class="px-dots flex flex-col items-center sm:flex-row gap-6 p-4 sm:p-6">
   <div
-    class="photo-frame relative h-40 w-40 shrink-0 border-4 border-zag-dark shadow-[8px_8px_0_var(--color-zag-dark)] dark:border-zag-light dark:shadow-[8px_8px_0_var(--color-zag-light)]"
+    class="photo-frame relative h-32 w-32 shrink-0 border-4 border-zag-dark shadow-[8px_8px_0_var(--color-zag-dark)] dark:border-zag-light dark:shadow-[8px_8px_0_var(--color-zag-light)]"
   >
     <Image
       src={photo}
@@ -39,10 +39,14 @@ const { data: config } = await getConfigurationCollection();
       <span class="px-name box-decoration-clone">{config.hero.title}</span>
     </h1>
     <p
-      class="mt-2 text-center text-xl sm:text-2xl font-mono font-medium sm:text-left"
+      class="mt-2 text-center text-lg sm:text-xl font-mono font-medium sm:text-left"
       set:html={config.hero.subtitle}
     />
-    <div class="mt-4 flex justify-center sm:justify-start font-mono">
+    <p
+      class="mt-2 text-center font-mono sm:text-left"
+      set:html={config.hero.pitch}
+    />
+    <div class="mt-3 flex justify-center sm:justify-start font-mono">
       <Anchor url={config.hero.ctaUrl}>{config.hero.ctaText}</Anchor>
     </div>
   </div>

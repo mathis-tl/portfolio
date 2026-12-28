@@ -7,6 +7,7 @@ import FeaturedProjects from "../components/home/FeaturedProjects.astro";
 import Hero from "../components/home/Hero.astro";
 import Lighthouse from "../components/home/Lighthouse.astro";
 import Skills from "../components/home/Skills.astro";
+import Mouvement from "../components/Mouvement.astro";
 import PixelDivider from "../components/PixelDivider.astro";
 import Layout from "../layouts/Layout.astro";
 import { getConfigurationCollection } from "../lib/utils";
@@ -55,27 +56,24 @@ const featuredProjects = (
     <meta name="language" content="Français" />
     <link rel="canonical" href={config.site.baseUrl} />
   </Fragment>
-  <Section class="my-16">
+  <Section wide class="pt-6 pb-2">
     <Hero />
   </Section>
-  <PixelDivider />
-  <Section>
-    <About />
-  </Section>
-  <PixelDivider />
-  <Section>
-    <Experience />
-  </Section>
-  <PixelDivider />
-  <Section>
+  <Section wide class="scroll-mt-20" id="projets">
     <FeaturedProjects featuredProjects={featuredProjects} />
   </Section>
   <PixelDivider />
-  <Section>
+  <Section wide class="grid gap-12 lg:grid-cols-2">
+    <div><About /></div>
+    <div><Experience /></div>
+  </Section>
+  <PixelDivider />
+  <Section wide>
     <Skills />
   </Section>
   <PixelDivider />
   <Section>
     <Lighthouse />
   </Section>
+  <Mouvement />
 </Layout>

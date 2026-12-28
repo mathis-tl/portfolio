@@ -1,0 +1,110 @@
+---
+import { Image } from "astro:assets";
+import type { ProjectFrontmatter } from "../../lib/types";
+import Anchor from "../common/Anchor.astro";
+import BrandIcon from "../common/BrandIcon.astro";
+import PixelIcon from "../PixelIcon.astro";
+
+type Props = { project: ProjectFrontmatter; premier?: boolean };
+
+const { project, premier } = Astro.props;
+const { title, description, highlight, image, imageAlt, video, small } =
+	project;
+const debut = highlight ? description.indexOf(highlight) : -1;
+const before = debut < 0 ? description : description.slice(0, debut);
+const after =
+	debut < 0 || !highlight ? "" : description.slice(debut + highlight.length);
+---
+
+<article
+  data-reveal
+  class:list={"carte relative flex h-full flex-col gap-4 p-4"}
+>
+  <span class="cadre" aria-hidden="true"></span>
+  <div
+    class:list={[
+      "media relative overflow-hidden border-2 border-zag-dark dark:border-zag-light",
+      small ? "h-28" : "aspect-video",
+      !image && "px-dots flex items-center justify-center",
+      !image && !small && "flex-1 md:min-h-48",
+    ]}
+  >
+    {
+      image && imageAlt ? (
+        <Image
+          src={image}
+          alt={imageAlt}
+          width={960}
+          loading={premier ? "eager" : "lazy"}
+          fetchpriority={premier ? "high" : undefined}
+          class="h-full w-full object-cover object-top"
+        />
+      ) : (
+        <PixelIcon name={project.icon ?? "code"} scale={small ? 5 : 8} draw />
+      )
+    }
+    {
+      video && (
+        <>
+          <video
+            class="absolute inset-0 h-full w-full object-cover object-top"
+            src={video}
+            muted
+            loop
+            playsinline
+            preload="none"
+          />
+          <button
+            type="button"
+            class="lecture zag-bg zag-text absolute right-2 bottom-2 border-2 border-zag-dark px-2 py-1 text-xs font-semibold focus:outline-solid focus:outline-2 focus:outline-offset-2 focus:outline-zag-dark dark:border-zag-light dark:focus:outline-zag-light"
+            data-titre={title}
+            aria-label={`Lire la vidéo de ${title}`}
+            hidden
+          >
+            Lire
+          </button>
+        </>
+      )
+    }
+  </div>
+  <div class="flex flex-col gap-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h3 class="flex items-center gap-3 text-xl">
+        {project.icon && image && <PixelIcon name={project.icon} class="shrink-0" />}
+        <Anchor url={project.url}>{title}</Anchor>
+      </h3>
+      <div class="flex items-center gap-4">
+        {
+          project.githubUrl && (
+            <Anchor
+              url={project.githubUrl}
+              external
+              hideArrow
+              aria-label={`Dépôt GitHub de ${title}`}
+            >
+              <BrandIcon name="github" size={24} />
+            </Anchor>
+          )
+        }
+        {
+          project.liveDemoUrl && (
+            <Anchor url={project.liveDemoUrl} class="text-base" external>
+              En ligne
+            </Anchor>
+          )
+        }
+      </div>
+    </div>
+    <p>
+      {before}{highlight && <span class="surligne">{highlight}</span>}{after}
+    </p>
+    <ul class="flex flex-wrap gap-2">
+      {
+        (project.tags ?? []).map((tag) => (
+          <li class="-zag-text -zag-bg px-2 py-1 text-xs font-semibold">{tag}</li>
+        ))
+      }
+    </ul>
+    {project.imageCredit && <p class="zag-text-muted text-xs">{project.imageCredit}</p>}
+  </div>
+</article>
