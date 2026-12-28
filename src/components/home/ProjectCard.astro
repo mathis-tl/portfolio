@@ -8,7 +8,7 @@ import PixelIcon from "../PixelIcon.astro";
 type Props = { project: ProjectFrontmatter; premier?: boolean };
 
 const { project, premier } = Astro.props;
-const { title, description, highlight, image, imageAlt, logo, video, small } =
+const { title, description, highlight, image, imageAlt, logo, video } =
 	project;
 const debut = highlight ? description.indexOf(highlight) : -1;
 const before = debut < 0 ? description : description.slice(0, debut);
@@ -24,9 +24,9 @@ const after =
   <div
     class:list={[
       "media relative overflow-hidden border-2 border-zag-dark dark:border-zag-light",
-      small ? "h-28" : "aspect-video",
+      "aspect-video",
       !image && "px-dots flex items-center justify-center",
-      !image && !small && "flex-1 md:min-h-48",
+      !image && "flex-1 md:min-h-48",
     ]}
   >
     {
@@ -47,7 +47,7 @@ const after =
           class="max-h-full w-auto max-w-48 border-2 border-zag-dark dark:border-zag-light"
         />
       ) : (
-        <PixelIcon name={project.icon ?? "code"} scale={small ? 5 : 8} draw />
+        <PixelIcon name={project.icon ?? "code"} scale={8} draw />
       )
     }
     {
