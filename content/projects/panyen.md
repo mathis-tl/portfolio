@@ -8,6 +8,8 @@ githubUrl: https://github.com/mathis-tl/panyen
 liveDemoUrl: https://panyen.vercel.app
 image: ../../src/assets/projects/panyen.webp
 imageAlt: "Site panyen : écart de prix des courses alimentaires entre la Martinique et l'Hexagone"
+highlight: "test qualité"
+video: /media/panyen.mp4
 featured: true
 order: 5
 ---

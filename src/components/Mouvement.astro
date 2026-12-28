@@ -1,0 +1,65 @@
+<script>
+  // Apparitions à l'arrivée à l'écran, et vidéos lues seulement quand elles sont visibles.
+  const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!calme) {
+    document.documentElement.classList.add("anime");
+    const apparitions = new IntersectionObserver(
+      (entrees) => {
+        for (const e of entrees) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.add("vu");
+          apparitions.unobserve(e.target);
+        }
+      },
+      { threshold: 0.25 },
+    );
+    for (const el of document.querySelectorAll("[data-reveal]"))
+      apparitions.observe(el);
+  }
+
+  const lectures = new IntersectionObserver(
+    (entrees) => {
+      for (const e of entrees) {
+        const video = e.target as HTMLVideoElement;
+        if (!e.isIntersecting) video.pause();
+        else if (!video.dataset.arret) video.play().catch(() => {});
+      }
+    },
+    { threshold: 0.5 },
+  );
+
+  for (const video of document.querySelectorAll("video")) {
+    const bouton = video.parentElement?.querySelector("button");
+    if (!bouton) continue;
+    const etat = (joue: boolean) => {
+      bouton.textContent = joue ? "Pause" : "Lire";
+      bouton.setAttribute(
+        "aria-label",
+        `${joue ? "Mettre en pause" : "Lire"} la vidéo de ${bouton.dataset.titre}`,
+      );
+    };
+    video.style.opacity = "0";
+    video.addEventListener("playing", () => {
+      video.style.opacity = "1";
+      etat(true);
+    });
+    video.addEventListener("pause", () => etat(false));
+    bouton.hidden = false;
+    // En mouvement réduit, rien ne démarre seul.
+    if (calme) video.dataset.arret = "1";
+    bouton.addEventListener("click", () => {
+      if (video.paused) {
+        delete video.dataset.arret;
+        video.play().catch(() => {});
+      } else {
+        video.dataset.arret = "1";
+        video.pause();
+      }
+    });
+    // La page d'abord, les vidéos ensuite.
+    const observer = () => lectures.observe(video);
+    if (document.readyState === "complete") observer();
+    else window.addEventListener("load", observer, { once: true });
+  }
+</script>

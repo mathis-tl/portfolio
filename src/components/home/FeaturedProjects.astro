@@ -2,7 +2,7 @@
 import type { ProjectFrontmatter } from "../../lib/types";
 import { getConfigurationCollection } from "../../lib/utils";
 import Anchor from "../common/Anchor.astro";
-import ProjectSnippet from "../ProjectSnippet.astro";
+import ProjectCard from "./ProjectCard.astro";
 
 type Props = {
 	featuredProjects: Array<ProjectFrontmatter>;
@@ -16,24 +16,18 @@ const { data: config } = await getConfigurationCollection();
   <h2 class="font-display text-lg sm:text-xl leading-loose"><span class="px-name box-decoration-clone">{config.texts.projectsName}</span></h2>
   <Anchor url="/projects" class="text-base">{config.texts.viewAll}</Anchor>
 </div>
-<ul class="my-8">
+{featuredProjects.length === 0 && <p>{config.texts.noProjects}</p>}
+<ul class="my-6 grid grid-cols-1 gap-6 md:grid-cols-12">
   {
-    (featuredProjects.length === 0 && <p>{config.texts.noProjects}</p>) ||
-      featuredProjects.map((project) => (
-        <li>
-          <ProjectSnippet
-            title={project.title}
-            description={project.description}
-            url={project.url}
-            githubUrl={project.githubUrl}
-            liveUrl={project.liveDemoUrl}
-            tags={project.tags ?? []}
-            icon={project.icon}
-            image={project.image}
-            imageAlt={project.imageAlt}
-            imageCredit={project.imageCredit}
-          />
-        </li>
-      ))
+    featuredProjects.map((project, i) => (
+      <li
+        class:list={[
+          "min-w-0",
+          i === 0 ? "md:col-span-12 lg:col-span-8" : project.small ? "md:col-span-4" : i === 1 ? "md:col-span-12 lg:col-span-4" : "md:col-span-6",
+        ]}
+      >
+        <ProjectCard project={project} premier={i === 0} />
+      </li>
+    ))
   }
 </ul>

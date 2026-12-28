@@ -5,6 +5,7 @@ icon: basket
 description: "Stage 2026 : fiabilisation des flux de données, système de recherche de prix publics comparables et système d'auto-formatage d'offres fournisseurs Excel, avec l'équipe achats."
 tags: ["Python", "SQL", "Prefect", "Supabase", "Retool", "Airtable", "Google Sheets", "OpenAI"]
 githubUrl: https://github.com/mathis-tl/willy-antigaspi-data-internship
+highlight: "flux de données"
 featured: true
 order: 1
 ---
